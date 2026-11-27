@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "f0d6b36a-c7e9-45ea-b9b9-8483fcef1ec5",
+  "sdkVersion": "0.3.0",
+  "name": "Ses Değiştir",
+  "description": "Tek tuşla Windows ses çıkışını iki cihaz arasında değiştirir (örn. kulaklık ↔ hoparlör). Tuşta o an aktif olan cihazın adı görünür.",
+  "version": "1.0.0",
+  "runtime": {
+    "kind": "trusted-node",
+    "entry": "runtime.mjs"
+  },
+  "hostCompatibility": {
+    "minimumVersion": "0.3.0"
+  },
+  "permissions": [
+    {
+      "name": "key.display"
+    }
+  ],
+  "platforms": [
+    "windows"
+  ],
+  "actions": [
+    {
+      "id": "ses-degistir",
+      "name": "Ses Değiştir",
+      "description": "Her basışta ses çıkışını 1. ve 2. cihaz arasında değiştirir.",
+      "icon": "assets/ses-degistir.png",
+      "controllers": [
+        "Keypad"
+      ],
+      "settingsSchema": [
+        {
+          "key": "deviceA",
+          "label": "1. cihaz",
+          "description": "Ses çıkışı adının bir kısmı. Windows ses ayarlarındaki adın içinde geçen herhangi bir kelime yeter.",
+          "type": "text",
+          "required": true,
+          "placeholder": "örn. Arctis, Kulaklık, Realtek"
+        },
+        {
+          "key": "deviceB",
+          "label": "2. cihaz",
+          "description": "Ses çıkışı adının bir kısmı (örn. monitör veya hoparlör adı).",
+          "type": "text",
+          "required": true,
+          "placeholder": "örn. M32Q, Hoparlör, NVIDIA"
+        }
+      ]
+    }
+  ]
+}
